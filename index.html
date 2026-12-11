@@ -232,6 +232,11 @@ body.glow-on #glow{ opacity: 1; }
 .work-media.has-img img{ width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .work-info h4{ font-family: var(--sans); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
 .work-info p{ font-size: 13.5px; color: var(--muted); margin: 0 0 16px; }
+/* 详情内嵌展示：05-01 朋友圈 / 05-02 推文画廊 */
+.work-detail.feature .work-detail-body{ grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+.work-detail.feature .work-info{ max-width: 760px; margin: 0 auto; }
+.work-detail .sw-block{ margin-top: 0; padding: 4px 24px 28px; }
+.work-detail .sw-sub h3{ font-size: 22px; }
 
 /* 总结 */
 .summary-quote{ font-family: var(--serif); font-size: clamp(23px,3vw,33px); line-height: 1.5; color: var(--ink); max-width: 840px; margin: 0 auto; text-align: center; }
@@ -272,7 +277,7 @@ body.glow-on #glow{ opacity: 1; }
 }
 
   /* ============================================================
-     06 新媒体作品 —— 推文长图 / 朋友圈海报 / 灯箱
+     作品集内嵌展示 —— 推文长图 / 朋友圈四宫格 / 灯箱
      ============================================================ */
   .sw-block{ margin-top: 58px; }
   .sw-sub{ display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
@@ -303,10 +308,12 @@ body.glow-on #glow{ opacity: 1; }
   .mm-name{ font-size: 15px; font-weight: 600; color: #1c1c1c; margin: 0 0 3px; letter-spacing: .2px; }
   .mm-sub{ font-size: 11.5px; color: #a0a0a0; margin: 0; letter-spacing: .3px; }
   .mm-text{ font-size: 14.5px; line-height: 1.8; color: #1c1c1c; margin: 14px 0 13px; }
-  .mm-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .mm-cell{ padding: 0; border: 0; background: #f0f0f0; cursor: pointer; overflow: hidden; border-radius: 3px; aspect-ratio: 9 / 16; display: block; }
-  .mm-cell img{ width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.2,.7,.3,1); }
-  .mm-cell:hover img{ transform: scale(1.05); }
+  .mm-collage{ position: relative; display: block; width: 100%; padding: 0; border: 0; background: #f0f0f0; cursor: pointer; overflow: hidden; border-radius: 6px; aspect-ratio: 1 / 1; }
+  .mm-collage img{ width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.3,1); }
+  .mm-collage:hover img{ transform: scale(1.035); }
+  .mm-collage::after{ content: ""; position: absolute; inset: 0; box-shadow: inset 0 -44px 36px -26px rgba(0,0,0,.55); pointer-events: none; }
+  .mm-view{ position: absolute; right: 11px; bottom: 11px; z-index: 1; font-size: 10.5px; letter-spacing: .4px; padding: 5px 11px; border-radius: 999px; background: rgba(252,251,247,.93); color: var(--ink); transition: background .25s, color .25s; }
+  .mm-collage:hover .mm-view{ background: var(--acid); }
   .mm-foot{ display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 13px; border-top: 1px solid #efefef; }
   .mm-time{ font-size: 12px; color: #a8a8a8; letter-spacing: .3px; }
   .mm-acts{ display: flex; gap: 18px; font-size: 12.5px; color: #7a7a7a; }
@@ -502,24 +509,53 @@ body.glow-on #glow{ opacity: 1; }
     </div>
 
     <div class="work-details">
-      <details class="work-detail" id="work-1">
+      <details class="work-detail feature" id="work-1">
         <summary><span class="wd-num">01</span><span class="wd-title"><span class="zh">品牌视觉设计 · 项目说明</span><span class="en">Brand Visual · Project Brief</span></span><span class="wd-toggle">+</span></summary>
         <div class="work-detail-body">
-          <div class="work-media c1"><span><span class="zh">【作品图片占位】<br>请替换为你的主视觉 / LOGO / 现场物料图</span><span class="en">[Image placeholder]<br>Replace with your key visual / logo / on-site photos</span></span></div>
           <div class="work-info">
             <h4><span class="zh">项目背景</span><span class="en">Background</span></h4>
-            <p><span class="zh">为柒月柒体育及松禾杯、创新创业大赛等赛事提供品牌视觉支持。</span><span class="en">Brand visuals for Qiyueqi Sports, Songhe Cup and the Innovation Competition.</span></p>
+            <p><span class="zh">为柒月柒体育及松禾杯、创新创业大赛等赛事提供品牌视觉支持，并为酒店品牌产出朋友圈宣传海报系列。</span><span class="en">Brand visuals for Qiyueqi Sports, Songhe Cup and the Innovation Competition, plus a hotel-brand Moments poster series.</span></p>
             <h4><span class="zh">我的职责</span><span class="en">My Role</span></h4>
-            <p><span class="zh">主品牌 LOGO 与主视觉设计、赛事现场物料排版、运动健身包详情图设计。</span><span class="en">Main logo and key visuals, event materials and e-commerce detail graphics.</span></p>
+            <p><span class="zh">主品牌 LOGO 与主视觉设计、赛事现场物料排版、运动健身包详情图设计，以及门店宣传海报创意与排版。</span><span class="en">Main logo and key visuals, event materials, e-commerce detail graphics, and store promotional posters.</span></p>
             <h4><span class="zh">关键成果</span><span class="en">Outcomes</span></h4>
             <p><span class="zh">形成可复用视觉规范，提升活动专业度与品牌认知度。</span><span class="en">A reusable visual system raising event professionalism and brand recognition.</span></p>
           </div>
         </div>
+
+        <!-- 朋友圈宣传海报 · 四宫格拼合大图 -->
+        <div class="sw-block">
+          <div class="sw-sub">
+            <h3><span class="zh">朋友圈宣传海报 · 四宫格</span><span class="en">Moments Campaign · Grid</span></h3>
+            <p><span class="zh">雅致 / 美豪 / 廷泊 / 莫林 · 四张海报各取正中央 1:1 正方形，拼合成一张大图，点击查看完整大图</span><span class="en">Elegant / Mehood / Tingbo / Molin · four centre-cropped 1:1 squares joined into one grid — click to view the full image</span></p>
+          </div>
+          <div class="mm-wrap">
+            <div class="moments">
+              <div class="mm-top">
+                <img class="mm-avatar" src="assets/photo.png" alt="王柯人" />
+                <div class="mm-who">
+                  <p class="mm-name"><span class="zh">王柯人</span><span class="en">Keren Wang</span></p>
+                  <p class="mm-sub"><span class="zh">同程旅行 · 视觉设计</span><span class="en">Tongcheng Travel · Visual Design</span></p>
+                </div>
+              </div>
+              <p class="mm-text"><span class="zh">四店同庆 · 四座城的东方气韵。<br>雅致、美豪、廷泊、莫林——从每个空间的光线、材质与色彩里提炼各自的视觉语言，让海报成为酒店气质的第一句话。</span><span class="en">Four hotels, four cities, four inflections of Eastern aesthetics.<br>Elegant, Mehood, Tingbo and Molin — each poster distils its space’s light, texture and palette into a visual language that speaks the hotel’s character before you step inside.</span></p>
+              <button class="mm-collage" data-lb-group="moments-grid" data-src="assets/work/moments-grid.jpg" data-cap-cn="雅致 / 美豪 / 廷泊 / 莫林 · 四宫格拼合大图" data-cap-en="Elegant / Mehood / Tingbo / Molin · four-grid collage">
+                <img src="assets/work/moments-grid.jpg" alt="四店同庆 · 朋友圈四宫格拼合海报" loading="lazy" />
+                <span class="mm-view"><span class="zh">查看完整大图 ⤢</span><span class="en">View full image ⤢</span></span>
+              </button>
+              <div class="mm-foot">
+                <span class="mm-time"><span class="zh">2 小时前</span><span class="en">2 hours ago</span></span>
+                <span class="mm-acts">
+                  <span class="mm-act"><i class="mm-dot"></i><span class="zh">赞</span><span class="en">Like</span></span>
+                  <span class="mm-act"><i class="mm-dot"></i><span class="zh">评论</span><span class="en">Comment</span></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </details>
-      <details class="work-detail" id="work-2">
+      <details class="work-detail feature" id="work-2">
         <summary><span class="wd-num">02</span><span class="wd-title"><span class="zh">新媒体内容设计 · 项目说明</span><span class="en">Social Content · Project Brief</span></span><span class="wd-toggle">+</span></summary>
         <div class="work-detail-body">
-          <div class="work-media has-img"><img src="assets/work/article-4-thumb.jpg" alt="美豪酒店国庆中秋推文" loading="lazy" /></div>
           <div class="work-info">
             <h4><span class="zh">项目背景</span><span class="en">Background</span></h4>
             <p><span class="zh">面向公众号、小红书、抖音、微博等多平台矩阵持续输出图文内容。</span><span class="en">Ongoing graphics for a multi-platform matrix of WeChat, Xiaohongshu, Douyin and Weibo.</span></p>
@@ -527,6 +563,70 @@ body.glow-on #glow{ opacity: 1; }
             <p><span class="zh">B/C 双端内容运营、推文排版与社媒海报，保持每周两篇以上输出。</span><span class="en">B/C-end content, article layout and social posters, two-plus posts weekly.</span></p>
             <h4><span class="zh">关键成果</span><span class="en">Outcomes</span></h4>
             <p><span class="zh">双端账号涨粉提升 50%，显著增加平台曝光量。</span><span class="en">Dual-account growth of 50%, significantly increasing platform exposure.</span></p>
+          </div>
+        </div>
+
+        <!-- 公众号推文设计 · 6 篇长图 -->
+        <div class="sw-block">
+          <div class="sw-sub">
+            <h3><span class="zh">公众号推文设计</span><span class="en">WeChat Article Design</span></h3>
+            <p><span class="zh">同程旅行 · 酒店品牌长图推文，从文案结构到视觉排版，共 6 期 · 点击查看完整长图</span><span class="en">Tongcheng Travel · six long-form hotel brand articles — 6 issues, from copy structure to layout · click to view the full image</span></p>
+          </div>
+          <div class="art-grid">
+            <button class="art-card" data-lb-group="article" data-src="assets/work/article-1.jpg" data-cap-cn="美丽豪酒店 春日AI主题推文" data-cap-en="Mehood Hotel — Spring AI feature article">
+              <div class="art-thumb"><img src="assets/work/article-1.jpg" alt="美丽豪 · 春日 AI" loading="lazy" /></div>
+              <div class="art-meta">
+                <span class="art-num">01</span>
+                <h4 class="art-name"><span class="zh">美丽豪 · 春日 AI</span><span class="en">Mehood · Spring AI</span></h4>
+                <span class="art-date">2025.03.21</span>
+              </div>
+              <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
+            </button>
+            <button class="art-card" data-lb-group="article" data-src="assets/work/article-2.jpg" data-cap-cn="IFS 雅致酒店新店启幕推文" data-cap-en="IFS Elegant Hotel — new opening article">
+              <div class="art-thumb"><img src="assets/work/article-2.jpg" alt="IFS 雅致新店启幕" loading="lazy" /></div>
+              <div class="art-meta">
+                <span class="art-num">02</span>
+                <h4 class="art-name"><span class="zh">IFS 雅致新店启幕</span><span class="en">IFS Elegant Opening</span></h4>
+                <span class="art-date">2025.03.28</span>
+              </div>
+              <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
+            </button>
+            <button class="art-card" data-lb-group="article" data-src="assets/work/article-3.jpg" data-cap-cn="雅致双店启幕推文" data-cap-en="Elegant Hotel — dual-store opening article">
+              <div class="art-thumb"><img src="assets/work/article-3.jpg" alt="雅致双店启幕" loading="lazy" /></div>
+              <div class="art-meta">
+                <span class="art-num">03</span>
+                <h4 class="art-name"><span class="zh">雅致双店启幕</span><span class="en">Elegant Dual Opening</span></h4>
+                <span class="art-date">2025.04.11</span>
+              </div>
+              <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
+            </button>
+            <button class="art-card" data-lb-group="article" data-src="assets/work/article-4.jpg" data-cap-cn="美豪酒店 国庆中秋主题推文" data-cap-en="Mehood Hotel — National Day &amp; Mid-Autumn article">
+              <div class="art-thumb"><img src="assets/work/article-4-thumb.jpg" alt="美豪 · 国庆中秋" loading="lazy" /></div>
+              <div class="art-meta">
+                <span class="art-num">04</span>
+                <h4 class="art-name"><span class="zh">美豪 · 国庆中秋</span><span class="en">Mehood · Autumn Festival</span></h4>
+                <span class="art-date">2025.09.30</span>
+              </div>
+              <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
+            </button>
+            <button class="art-card" data-lb-group="article" data-src="assets/work/article-5.jpg" data-cap-cn="上海进博会酒店推广推文" data-cap-en="Shanghai CIIE — hotel promotion article">
+              <div class="art-thumb"><img src="assets/work/article-5.jpg" alt="上海进博会 · 酒店推广" loading="lazy" /></div>
+              <div class="art-meta">
+                <span class="art-num">05</span>
+                <h4 class="art-name"><span class="zh">上海进博会 · 酒店推广</span><span class="en">Shanghai CIIE · Hotel Feature</span></h4>
+                <span class="art-date">2025.10.24</span>
+              </div>
+              <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
+            </button>
+            <button class="art-card" data-lb-group="article" data-src="assets/work/article-6.jpg" data-cap-cn="廷泊酒店马年春节门店服务推文" data-cap-en="Tingbo Hotel — Chinese New Year service article">
+              <div class="art-thumb"><img src="assets/work/article-6.jpg" alt="廷泊 · 马年春节" loading="lazy" /></div>
+              <div class="art-meta">
+                <span class="art-num">06</span>
+                <h4 class="art-name"><span class="zh">廷泊 · 马年春节</span><span class="en">Tingbo · Year of the Horse</span></h4>
+                <span class="art-date">2026.01.23</span>
+              </div>
+              <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
+            </button>
           </div>
         </div>
       </details>
@@ -547,115 +647,6 @@ body.glow-on #glow{ opacity: 1; }
     </div>
   </section>
 
-  <!-- 新媒体作品 -->
-  <section class="section" id="social-work">
-    <div class="sec-head reveal"><span class="sec-num">06</span><h2 class="sec-title"><span class="zh">新媒体作品</span><span class="en">Social &amp; Editorial</span></h2></div>
-
-    <!-- 公众号推文长图 -->
-    <div class="sw-block reveal">
-      <div class="sw-sub">
-        <h3><span class="zh">公众号推文设计</span><span class="en">WeChat Article Design</span></h3>
-        <p><span class="zh">同程旅行 · 酒店品牌长图推文，从文案结构到视觉排版，共 6 期</span><span class="en">Tongcheng Travel · long-form hotel brand articles — 6 issues, from copy structure to layout</span></p>
-      </div>
-      <div class="art-grid">
-        <button class="art-card" data-lb-group="article" data-src="assets/work/article-1.jpg" data-cap-cn="美丽豪酒店 春日AI主题推文" data-cap-en="Mehood Hotel — Spring AI feature article">
-          <div class="art-thumb"><img src="assets/work/article-1.jpg" alt="美丽豪 · 春日 AI" loading="lazy" /></div>
-          <div class="art-meta">
-            <span class="art-num">01</span>
-            <h4 class="art-name"><span class="zh">美丽豪 · 春日 AI</span><span class="en">Mehood · Spring AI</span></h4>
-            <span class="art-date">2025.03.21</span>
-          </div>
-          <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
-        </button>
-        <button class="art-card" data-lb-group="article" data-src="assets/work/article-2.jpg" data-cap-cn="IFS 雅致酒店新店启幕推文" data-cap-en="IFS Elegant Hotel — new opening article">
-          <div class="art-thumb"><img src="assets/work/article-2.jpg" alt="IFS 雅致新店启幕" loading="lazy" /></div>
-          <div class="art-meta">
-            <span class="art-num">02</span>
-            <h4 class="art-name"><span class="zh">IFS 雅致新店启幕</span><span class="en">IFS Elegant Opening</span></h4>
-            <span class="art-date">2025.03.28</span>
-          </div>
-          <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
-        </button>
-        <button class="art-card" data-lb-group="article" data-src="assets/work/article-3.jpg" data-cap-cn="雅致双店启幕推文" data-cap-en="Elegant Hotel — dual-store opening article">
-          <div class="art-thumb"><img src="assets/work/article-3.jpg" alt="雅致双店启幕" loading="lazy" /></div>
-          <div class="art-meta">
-            <span class="art-num">03</span>
-            <h4 class="art-name"><span class="zh">雅致双店启幕</span><span class="en">Elegant Dual Opening</span></h4>
-            <span class="art-date">2025.04.11</span>
-          </div>
-          <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
-        </button>
-        <button class="art-card" data-lb-group="article" data-src="assets/work/article-4.jpg" data-cap-cn="美豪酒店 国庆中秋主题推文" data-cap-en="Mehood Hotel — National Day &amp; Mid-Autumn article">
-          <div class="art-thumb"><img src="assets/work/article-4-thumb.jpg" alt="美豪 · 国庆中秋" loading="lazy" /></div>
-          <div class="art-meta">
-            <span class="art-num">04</span>
-            <h4 class="art-name"><span class="zh">美豪 · 国庆中秋</span><span class="en">Mehood · Autumn Festival</span></h4>
-            <span class="art-date">2025.09.30</span>
-          </div>
-          <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
-        </button>
-        <button class="art-card" data-lb-group="article" data-src="assets/work/article-5.jpg" data-cap-cn="上海进博会酒店推广推文" data-cap-en="Shanghai CIIE — hotel promotion article">
-          <div class="art-thumb"><img src="assets/work/article-5.jpg" alt="上海进博会 · 酒店推广" loading="lazy" /></div>
-          <div class="art-meta">
-            <span class="art-num">05</span>
-            <h4 class="art-name"><span class="zh">上海进博会 · 酒店推广</span><span class="en">Shanghai CIIE · Hotel Feature</span></h4>
-            <span class="art-date">2025.10.24</span>
-          </div>
-          <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
-        </button>
-        <button class="art-card" data-lb-group="article" data-src="assets/work/article-6.jpg" data-cap-cn="廷泊酒店马年春节门店服务推文" data-cap-en="Tingbo Hotel — Chinese New Year service article">
-          <div class="art-thumb"><img src="assets/work/article-6.jpg" alt="廷泊 · 马年春节" loading="lazy" /></div>
-          <div class="art-meta">
-            <span class="art-num">06</span>
-            <h4 class="art-name"><span class="zh">廷泊 · 马年春节</span><span class="en">Tingbo · Year of the Horse</span></h4>
-            <span class="art-date">2026.01.23</span>
-          </div>
-          <span class="art-badge"><span class="zh">查看全图</span><span class="en">View full</span></span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 朋友圈宣传海报 -->
-    <div class="sw-block reveal">
-      <div class="sw-sub">
-        <h3><span class="zh">朋友圈宣传海报</span><span class="en">Moments Campaign</span></h3>
-        <p><span class="zh">雅致 / 美豪 / 廷泊 / 莫林 · 四店同庆系列，点击查看单张</span><span class="en">Elegant / Mehood / Tingbo / Molin · four-hotel series, click to enlarge</span></p>
-      </div>
-      <div class="mm-wrap">
-        <div class="moments">
-          <div class="mm-top">
-            <img class="mm-avatar" src="assets/photo.png" alt="王柯人" />
-            <div class="mm-who">
-              <p class="mm-name"><span class="zh">王柯人</span><span class="en">Keren Wang</span></p>
-              <p class="mm-sub"><span class="zh">同程旅行 · 视觉设计</span><span class="en">Tongcheng Travel · Visual Design</span></p>
-            </div>
-          </div>
-          <p class="mm-text"><span class="zh">四店同庆 · 四座城的东方气韵。<br>雅致、美豪、廷泊、莫林——从每个空间的光线、材质与色彩里提炼各自的视觉语言，让海报成为酒店气质的第一句话。</span><span class="en">Four hotels, four cities, four inflections of Eastern aesthetics.<br>Elegant, Mehood, Tingbo and Molin — each poster distils its space’s light, texture and palette into a visual language that speaks the hotel’s character before you step inside.</span></p>
-          <div class="mm-grid">
-          <button class="mm-cell" data-lb-group="moments" data-src="assets/work/poster-elegant.jpg" data-cap-cn="雅致酒店 · 推门见山 入境即雅" data-cap-en="Elegant Hotel · “A doorway to the mountain, a threshold to grace”">
-            <img src="assets/work/poster-elegant.jpg" alt="雅致酒店海报" loading="lazy" />
-          </button>
-          <button class="mm-cell" data-lb-group="moments" data-src="assets/work/poster-mehood.jpg" data-cap-cn="美豪酒店 · 东方美学" data-cap-en="Mehood Hotel · Eastern aesthetics">
-            <img src="assets/work/poster-mehood.jpg" alt="美豪酒店海报" loading="lazy" />
-          </button>
-          <button class="mm-cell" data-lb-group="moments" data-src="assets/work/poster-tingbo.jpg" data-cap-cn="廷泊酒店 · 静泊之处" data-cap-en="Tingbo Hotel · A quiet mooring">
-            <img src="assets/work/poster-tingbo.jpg" alt="廷泊酒店海报" loading="lazy" />
-          </button>
-          <button class="mm-cell" data-lb-group="moments" data-src="assets/work/poster-molin.jpg" data-cap-cn="莫林酒店 · 城市栖居" data-cap-en="Molin Hotel · An urban dwelling">
-            <img src="assets/work/poster-molin.jpg" alt="莫林酒店海报" loading="lazy" />
-          </button>
-          </div>
-          <div class="mm-foot">
-            <span class="mm-time"><span class="zh">2 小时前</span><span class="en">2 hours ago</span></span>
-            <span class="mm-acts">
-              <span class="mm-act"><i class="mm-dot"></i><span class="zh">赞</span><span class="en">Like</span></span>
-              <span class="mm-act"><i class="mm-dot"></i><span class="zh">评论</span><span class="en">Comment</span></span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ===================== 灯箱 ===================== -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品大图">
@@ -669,7 +660,7 @@ body.glow-on #glow{ opacity: 1; }
 
   <!-- 总结 -->
   <section class="section" id="summary">
-    <div class="sec-head reveal"><span class="sec-num">07</span><h2 class="sec-title"><span class="zh">创作总结</span><span class="en">In Summary</span></h2></div>
+    <div class="sec-head reveal"><span class="sec-num">06</span><h2 class="sec-title"><span class="zh">创作总结</span><span class="en">In Summary</span></h2></div>
     <p class="summary-quote reveal">
       <span class="zh">我相信设计不只是"好看"，而是<em>策略、审美与叙事</em>的结合。从品牌视觉到新媒体内容，我用系统化的视觉语言把复杂信息转化为清晰、有温度的体验——让每一次创作都既服务目标，也表达态度。</span>
       <span class="en">I believe design is more than "looking good" — it is the union of <em>strategy, aesthetics and narrative</em>. From brand visuals to social content, I turn complexity into clear, warm experiences through a systematic visual language — work that serves goals while expressing attitude.</span>
