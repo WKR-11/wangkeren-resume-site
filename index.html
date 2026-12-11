@@ -1,925 +1,602 @@
-git add .
-git commit -m "Initial commit"git add .
-git commit -m "Initial commit"<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>王柯人 Wang Keren | 个人简历</title>
-<meta name="description" content="王柯人 Wang Keren 个人简历 - 视觉设计师 / 宣传专员" />
+<title>KEREN WANG · 王柯人 — Visual Designer</title>
+<meta name="description" content="王柯人 Keren Wang — 视觉设计师 / 宣传专员个人作品集" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 <style>
 /* ============================================================
-   1. 全局基础样式
+   设计系统 —— 参考 Claude Type 字体铸造厂风格
+   色板 / 衬线排版 / 大圆角 / 极简留白 / 细腻交互
    ============================================================ */
+:root{
+  --bg:        #e7e4e0;   /* 暖灰米背景 */
+  --cream:     #fcfbf7;   /* 奶油白主区 */
+  --beige:     #f7f1ea;   /* 米色卡片 */
+  --ink:       #2b1b1b;   /* 深棕主文字 */
+  --ink-2:     #2e1a1b;
+  --muted:     #726760;   /* 次要文字 */
+  --faint:     #9a9088;
+  --acid:      #e1c0c8;   /* 粉色耀斑点缀 */
+  --acid-soft: #f5e6e9;
+  --gold:      #b59a56;
+  --line:      rgba(43,27,27,.13);
+  --radius:    32px;
+  --serif:     "Fraunces", "Songti SC", "STSong", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --sans:      "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-
-:root{
-  --primary:   #5b6cff;
-  --primary-2: #8b5cf6;
-  --ink:       #1b2138;
-  --muted:     #606a8b;
-  --bg:        #f5f6fb;
-  --card:      #ffffff;
-  --line:      #e7eaf6;
-  --radius:    18px;
-}
-
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body{
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-               "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-family: var(--sans);
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.75;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  cursor: none;
 }
 
-/* ===== 中英文切换的核心规则（不要改） ===== */
+/* 中英双语切换核心规则 */
 body.lang-zh .en { display: none !important; }
 body.lang-en .zh { display: none !important; }
 
-.container{ max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+::selection{ background: var(--acid-soft); color: var(--ink); }
 
-/* ============================================================
-   2. 顶部滚动进度条
-   ============================================================ */
-#progress{
-  position: fixed; top: 0; left: 0; height: 3px; width: 0;
-  background: linear-gradient(90deg, var(--primary), var(--primary-2));
-  z-index: 999;
-  transition: width .1s linear;
+/* ===== 自定义光标 ===== */
+#cursorDot, #cursorRing{
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  border-radius: 50%; pointer-events: none;
+  transform: translate(-50%,-50%);
+  will-change: transform;
 }
+#cursorDot{ width: 7px; height: 7px; background: var(--ink); }
+#cursorRing{ width: 34px; height: 34px; border: 1px solid rgba(43,27,27,.55); transition: width .25s, height .25s, background .25s, border-color .25s; }
+body.cursor-hover #cursorRing{ width: 60px; height: 60px; background: rgba(225,192,200,.22); border-color: var(--acid); }
+body.cursor-hover #cursorDot{ background: var(--acid); }
 
-/* ============================================================
-   3. 顶部导航栏
-   ============================================================ */
+/* 鼠标跟随光晕 */
+#glow{
+  position: fixed; top: 0; left: 0; width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(225,192,200,.40) 0%, rgba(225,192,200,.14) 42%, transparent 70%);
+  filter: blur(20px); pointer-events: none; opacity: 0; z-index: 0;
+  transform: translate(-50%,-50%); transition: opacity .6s; mix-blend-mode: multiply;
+}
+body.glow-on #glow{ opacity: 1; }
+
+/* ===== 顶部进度条 ===== */
+#progress{ position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--ink); z-index: 1000; transition: width .08s linear; }
+
+/* ===== 导航 ===== */
 .nav{
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: rgba(255,255,255,.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid transparent;
-  transition: .3s;
+  padding: 18px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
 }
-.nav.scrolled{
-  border-bottom-color: var(--line);
-  box-shadow: 0 6px 24px rgba(30,40,90,.06);
-}
-.nav-inner{
-  max-width: 1040px; margin: 0 auto; padding: 12px 24px;
-  display: flex; align-items: center; gap: 16px;
-}
-.logo{
-  font-weight: 800; font-size: 19px; color: var(--ink);
-  text-decoration: none; letter-spacing: .5px; white-space: nowrap;
-}
-.logo .dot{ color: var(--primary); }
-
-.links{ display: flex; gap: 4px; margin-left: auto; }
-.links a{
-  color: var(--muted); text-decoration: none; font-size: 14.5px;
-  padding: 8px 12px; border-radius: 10px; transition: .2s; white-space: nowrap;
-}
-.links a:hover{ color: var(--primary); background: rgba(91,108,255,.08); }
-
+.nav-links{ display: flex; gap: 30px; }
+.nav-links a{ color: var(--ink); text-decoration: none; font-size: 13px; letter-spacing: .3px; position: relative; padding: 4px 0; }
+.nav-links a::after{ content:""; position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--ink); transition: width .3s; }
+.nav-links a:hover::after{ width:100%; }
+.brand{ font-family: var(--serif); font-size: 26px; color: var(--ink); text-decoration: none; letter-spacing: -.5px; justify-self: center; }
+.brand .dot{ color: var(--acid); }
+.nav-right{ justify-self: end; display: flex; align-items: center; gap: 24px; }
+.nav-contact{ color: var(--ink); text-decoration: none; font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: .2s; }
+.nav-contact:hover{ color: var(--gold); border-color: var(--gold); }
 .lang-btn{
-  border: 1px solid var(--line); background: #fff; color: var(--ink);
-  font-weight: 700; font-size: 13px; letter-spacing: .5px;
-  padding: 8px 16px; border-radius: 999px; cursor: pointer;
-  transition: .2s; font-family: inherit; white-space: nowrap;
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  font-family: var(--sans); font-weight: 600; font-size: 12px; letter-spacing: .5px;
+  padding: 7px 16px; border-radius: 999px; cursor: none; transition: .25s;
 }
-.lang-btn:hover{ border-color: var(--primary); color: var(--primary); }
+.lang-btn:hover{ background: var(--ink); color: var(--cream); }
 
-/* ============================================================
-   4. 首屏 Hero
-   ============================================================ */
-.hero{ padding: 150px 0 60px; position: relative; overflow: hidden; }
-.hero-inner{
-  position: relative; z-index: 1;
-  display: grid; grid-template-columns: 1fr;
-  gap: 28px; align-items: center;
-  text-align: center;
+/* ===== Hero ===== */
+.hero{
+  min-height: 100vh; padding: 150px 24px 70px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; position: relative;
 }
-.hero-main{
-  max-width: 760px; margin: 0 auto;
-}
-.hero-card{ display: flex; justify-content: center; }
-
-
-.eyebrow{
-  font-size: 15px; font-weight: 700; color: var(--primary);
-  letter-spacing: 1px; margin: 0 0 6px;
-}
-.hero h1{
-  font-size: clamp(38px, 6vw, 60px);
-  line-height: 1.15; font-weight: 800; letter-spacing: -1px;
-  margin: 0 0 14px;
-}
-.hero h1 .en-name{
-  display: inline-block; font-size: .48em; font-weight: 700;
-  color: var(--muted); letter-spacing: 0; margin-left: 10px;
-}
-.role{
-  font-size: clamp(16px, 2.2vw, 19px); font-weight: 700;
-  color: var(--ink); margin: 0 0 14px;
-}
-.hero-desc{
-  font-size: 15.5px; color: var(--muted); max-width: 560px; margin: 0 0 26px;
-}
-
-.hero-actions{ display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; justify-content: center; }
-.btn{
-  display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px;
-  padding: 13px 26px; border-radius: 999px; transition: .25s;
-}
-.hero-meta{
-  justify-content: center;
-}
-.btn-primary{
-  color: #fff;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  box-shadow: 0 12px 28px rgba(91,108,255,.32);
-}
-.btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 16px 34px rgba(91,108,255,.42); }
-.btn-ghost{
-  color: var(--ink); background: #fff; border: 1px solid var(--line);
-}
-.btn-ghost:hover{ border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
-
-.hero-meta{
-  display: flex; flex-wrap: wrap; gap: 8px 22px;
-  font-size: 14px; color: var(--muted);
-}
-
-.hero-card{ display: flex; justify-content: center; }
-.avatar{
-  width: 218px; height: 218px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 76px; font-weight: 800; letter-spacing: 2px;
-  box-shadow: 0 26px 60px rgba(91,108,255,.35);
-  animation: float 5s ease-in-out infinite;
-}
-@keyframes float{
-  0%,100%{ transform: translateY(0); }
-  50%    { transform: translateY(-12px); }
-}
-
-/* 首屏入场动画 */
-@keyframes fadeUp{
-  from{ opacity: 0; transform: translateY(26px); }
-  to  { opacity: 1; transform: translateY(0); }
-}
-.fade-up{ animation: fadeUp .85s cubic-bezier(.2,.7,.3,1) both; }
-.d1{ animation-delay: .08s; }
-.d2{ animation-delay: .16s; }
-.d3{ animation-delay: .24s; }
-.d4{ animation-delay: .32s; }
-.d5{ animation-delay: .40s; }
-
-/* ============================================================
-   5. 数据统计条
-   ============================================================ */
-.stats{ padding: 10px 0 30px; position: relative; z-index: 1; }
-.stats-grid{
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 18px;
-}
-.stat{
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 22px 18px; text-align: center;
-  box-shadow: 0 10px 30px rgba(30,40,90,.05);
-  transition: .28s;
-}
-.stat:hover{ transform: translateY(-5px); box-shadow: 0 18px 40px rgba(30,40,90,.10); }
-.stat .num{
-  font-size: 34px; font-weight: 800; line-height: 1.1;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.stat .label{ font-size: 13.5px; color: var(--muted); margin-top: 4px; }
-
-/* ============================================================
-   6. 通用区块
-   ============================================================ */
-.section{ padding: 72px 0; }
-.section-head{ margin-bottom: 36px; }
-.section-tag{
-  font-size: 12.5px; font-weight: 800; letter-spacing: 2.5px;
-  text-transform: uppercase; color: var(--primary); margin: 0;
-}
-.section-title{
-  font-size: clamp(26px, 3.6vw, 34px); font-weight: 800;
-  letter-spacing: -.5px; margin: 6px 0 0;
-}
-.section-title::after{
-  content: ""; display: block; width: 54px; height: 4px; border-radius: 2px;
-  background: linear-gradient(90deg, var(--primary), var(--primary-2));
-  margin-top: 14px;
-}
-.section-sub{ color: var(--muted); margin: 14px 0 0; font-size: 15px; }
-
-/* 卡片 */
-.card{
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 26px 28px;
-  box-shadow: 0 10px 30px rgba(30,40,90,.05);
-  transition: .28s;
-}
-.card:hover{ box-shadow: 0 18px 44px rgba(30,40,90,.10); transform: translateY(-4px); }
-
-/* 教育背景 */
-.edu-grid{
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px;
-}
-.edu-school{ font-size: 18px; font-weight: 800; margin: 0 0 4px; }
-.edu-major{ font-size: 15px; color: var(--primary); font-weight: 700; margin: 0 0 10px; }
-.edu-date{
-  display: inline-block; font-size: 13px; font-weight: 700; color: var(--muted);
-  background: rgba(91,108,255,.08); padding: 4px 12px; border-radius: 999px;
-}
-
-/* 技能 */
-.skill-grid{
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px;
-}
-.skill-cat{ font-size: 15px; font-weight: 800; margin: 0 0 14px; color: var(--ink); }
-.skill-cat span{ color: var(--primary); margin-right: 6px; }
-.tags{ display: flex; flex-wrap: wrap; gap: 9px; }
 .tag{
-  padding: 7px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
-  background: rgba(91,108,255,.08); color: var(--primary);
-  border: 1px solid rgba(91,108,255,.16);
-  transition: .2s;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted);
+  padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 40px;
 }
-.tag:hover{ background: var(--primary); color: #fff; transform: translateY(-2px); }
+.tag .spark{ color: #e1c0c8; font-size: 14px; }
+.hero h1{
+  font-family: var(--serif); font-weight: 400; font-size: clamp(72px, 14vw, 184px);
+  line-height: .9; letter-spacing: -3px; margin: 0; color: var(--ink);
+}
+.hero h1 .zh-name{ display: block; font-size: clamp(60px, 12vw, 150px); letter-spacing: 8px; }
+.hero-sub{
+  font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2.8vw, 28px);
+  color: var(--ink-2); margin: 34px 0 0;
+}
+.hero-role{ font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-top: 24px; }
+.scroll-hint{
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.scroll-hint .line{ width: 1px; height: 34px; background: var(--ink); opacity: .35; animation: drop 2s ease-in-out infinite; }
+@keyframes drop{ 0%,100%{ transform: scaleY(.4); transform-origin: top; } 50%{ transform: scaleY(1); } }
 
-/* 工作经历时间轴 */
-.timeline{ position: relative; padding-left: 34px; }
-.timeline::before{
-  content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px;
-  background: linear-gradient(180deg, var(--primary), rgba(139,92,246,.2));
-  border-radius: 2px;
+/* ===== Marquee ===== */
+.marquee{
+  overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 16px 0; white-space: nowrap; cursor: grab; position: relative; z-index: 2;
 }
-.tl-item{ position: relative; margin-bottom: 26px; }
-.tl-item:last-child{ margin-bottom: 0; }
-.tl-item::before{
-  content: ""; position: absolute; left: -30px; top: 30px;
-  width: 12px; height: 12px; border-radius: 50%;
-  background: #fff; border: 3px solid var(--primary);
-  box-shadow: 0 0 0 4px rgba(91,108,255,.12);
+.marquee:active{ cursor: grabbing; }
+.marquee-track{ display: inline-flex; gap: 0; animation: slide 38s linear infinite; }
+.marquee-track span{
+  font-family: var(--serif); font-size: 22px; color: var(--ink);
+  display: inline-flex; align-items: center; gap: 42px; padding-right: 42px;
 }
+.marquee-track span::after{ content:"✳"; color: #e1c0c8; font-family: var(--sans); font-size: 15px; }
+@keyframes slide{ to{ transform: translateX(-50%); } }
 
-.job-head{
-  display: flex; flex-wrap: wrap; gap: 8px 16px;
-  align-items: baseline; justify-content: space-between;
+/* ===== 奶油白主内容区 ===== */
+.sheet{
+  background: var(--cream); border-radius: var(--radius) var(--radius) 0 0;
+  padding: 100px 40px 0; position: relative; z-index: 2;
 }
-.job-title{ font-size: 17.5px; font-weight: 800; margin: 0; line-height: 1.45; }
-.job-date{
-  font-size: 13px; font-weight: 700; color: var(--primary);
-  background: rgba(91,108,255,.09); padding: 4px 12px; border-radius: 999px;
-  white-space: nowrap;
-}
-.job-sub{ font-size: 14.5px; color: var(--muted); font-weight: 700; margin: 6px 0 14px; }
-.job-list{ margin: 0; padding-left: 20px; }
-.job-list li{ font-size: 14.8px; color: #3a4260; margin-bottom: 9px; }
-.job-list li::marker{ color: var(--primary); }
-.job-list strong{ color: var(--ink); }
-
-/* 作品集 */
-.pf-grid{
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: 22px;
-}
-.pf-card{
-  display: block; text-decoration: none; color: inherit;
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--radius); overflow: hidden;
-  box-shadow: 0 10px 30px rgba(30,40,90,.05);
-  transition: .28s;
-}
-.pf-card:hover{ transform: translateY(-6px); box-shadow: 0 22px 48px rgba(30,40,90,.14); }
-.pf-cover{
-  height: 130px; display: flex; align-items: center; justify-content: center;
-  color: #fff; font-weight: 800; font-size: 17px; letter-spacing: 1px;
-}
-.pf-cover.c1{ background: linear-gradient(135deg,#5b6cff,#8b5cf6); }
-.pf-cover.c2{ background: linear-gradient(135deg,#0ea5e9,#5b6cff); }
-.pf-cover.c3{ background: linear-gradient(135deg,#f472b6,#8b5cf6); }
-.pf-body{ padding: 18px 20px 22px; }
-.pf-name{ font-size: 16px; font-weight: 800; margin: 0 0 6px; }
-.pf-desc{ font-size: 13.8px; color: var(--muted); margin: 0 0 12px; }
-.pf-link{ font-size: 13.5px; font-weight: 700; color: var(--primary); }
+.wrap{ max-width: 1080px; margin: 0 auto; }
+.section{ padding: 74px 0; border-bottom: 1px solid var(--line); }
+.section:last-child{ border-bottom: none; }
+.sec-head{ display: flex; align-items: baseline; gap: 18px; margin-bottom: 46px; }
+.sec-num{ font-family: var(--sans); font-size: 12px; color: var(--gold); letter-spacing: 1px; }
+.sec-title{ font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 60px); letter-spacing: -1px; margin: 0; line-height: 1; }
 
 /* 关于我 */
-.about-grid{
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;
+.about-grid{ display: grid; grid-template-columns: 270px 1fr; gap: 64px; align-items: start; }
+.portrait{
+  width: 270px; height: 336px; border-radius: 170px 170px 20px 20px;
+  overflow: hidden; background: var(--beige);
 }
-.about-item{ display: flex; gap: 14px; }
-.about-icon{
-  flex: 0 0 42px; height: 42px; border-radius: 12px;
-  background: linear-gradient(135deg, rgba(91,108,255,.14), rgba(139,92,246,.14));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 19px;
+.portrait img{ width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: grayscale(1) contrast(1.02); transition: filter .5s; }
+.portrait:hover img{ filter: grayscale(0); }
+.about-text .lead{ font-family: var(--serif); font-size: clamp(25px, 3vw, 36px); line-height: 1.35; color: var(--ink); margin: 0 0 26px; }
+.about-text .lead em{ color: var(--gold); font-style: italic; }
+.about-text p{ font-size: 15px; color: var(--muted); max-width: 620px; margin: 0 0 16px; }
+
+/* 数据条 */
+.stats{ display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-top: 56px; }
+.stat{ border-top: 1px solid var(--ink); padding-top: 18px; }
+.stat .num{ font-family: var(--serif); font-size: clamp(42px,5vw,66px); line-height: 1; color: var(--ink); display: block; }
+.stat .num .suffix{ color: #e1c0c8; }
+.stat .lbl{ font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-top: 12px; display: block; }
+
+/* 教育 */
+.edu-row{ display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.edu-row:first-of-type{ border-top: 1px solid var(--line); }
+.edu-school{ font-family: var(--serif); font-size: clamp(26px,3vw,36px); font-weight: 400; margin: 0 0 6px; }
+.edu-degree{ font-size: 14px; color: var(--muted); }
+.edu-year{ font-family: var(--sans); font-size: 13px; color: var(--muted); letter-spacing: .5px; white-space: nowrap; }
+
+/* 技能 */
+.skills-grid{ display: grid; grid-template-columns: repeat(2,1fr); gap: 44px 70px; }
+.skill-cat h3{ font-family: var(--serif); font-size: 25px; font-weight: 400; margin: 0 0 18px; display: flex; gap: 12px; align-items: center; }
+.skill-cat h3::before{ content:""; width: 8px; height: 8px; border-radius: 50%; background: #e1c0c8; }
+.pills{ display: flex; flex-wrap: wrap; gap: 9px; }
+.pill{ font-size: 13px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: transparent; transition: .25s; }
+.pill:hover{ background: var(--acid-soft); border-color: #e1c0c8; transform: translateY(-2px); }
+
+/* 工作经历 */
+.job{
+  display: grid; grid-template-columns: 1fr auto; gap: 12px 30px; padding: 34px 0;
+  border-bottom: 1px solid var(--line); transition: padding-left .3s, background .3s;
 }
-.about-item h4{ margin: 0 0 4px; font-size: 15.5px; font-weight: 800; }
-.about-item p{ margin: 0; font-size: 14.3px; color: var(--muted); }
+.job:first-of-type{ border-top: 1px solid var(--line); }
+.job:hover{ padding-left: 16px; background: linear-gradient(90deg, rgba(225,192,200,.13), transparent 60%); }
+.job-head{ display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.job-title{ font-family: var(--serif); font-size: clamp(23px,2.8vw,32px); font-weight: 400; margin: 0; }
+.job-dept{ font-size: 13px; color: var(--gold); }
+.job-year{ font-size: 13px; color: var(--muted); white-space: nowrap; }
+.job-body{ grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2,1fr); gap: 14px 40px; margin-top: 10px; }
+.job-body p{ font-size: 13.6px; color: var(--muted); margin: 0; padding-left: 16px; position: relative; }
+.job-body p::before{ content:"—"; position: absolute; left: 0; color: #e1c0c8; }
 
-/* 页脚 */
-.footer{
-  padding: 46px 0 60px; text-align: center;
-  border-top: 1px solid var(--line); margin-top: 30px;
+/* 作品集 */
+.pf-grid{ display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.pf-card{ display: block; text-decoration: none; color: inherit; background: var(--beige); border-radius: 20px; overflow: hidden; transition: transform .35s, box-shadow .35s; }
+.pf-card:hover{ transform: translateY(-6px); box-shadow: 0 22px 44px rgba(43,27,27,.12); }
+.pf-cover{ height: 190px; display: flex; align-items: flex-end; padding: 22px; font-family: var(--serif); font-size: 30px; color: var(--ink); position: relative; overflow: hidden; }
+.pf-cover::before{ content:""; position: absolute; inset: 0; transition: transform .6s; }
+.pf-card:hover .pf-cover::before{ transform: scale(1.07); }
+.pf-cover span{ position: relative; z-index: 1; }
+.pf-cover.c1::before{ background: linear-gradient(135deg,#e4ddd2,#cfd8c6); }
+.pf-cover.c2::before{ background: linear-gradient(135deg,#d9e2e6,#c7d4d0); }
+.pf-cover.c3::before{ background: linear-gradient(135deg,#e8d9d0,#d9c9bd); }
+.pf-body{ padding: 20px 22px 24px; }
+.pf-name{ font-family: var(--serif); font-size: 22px; font-weight: 400; margin: 0 0 8px; }
+.pf-desc{ font-size: 13px; color: var(--muted); margin: 0 0 16px; min-height: 56px; }
+.pf-link{ font-size: 12px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
+
+/* 作品说明页 */
+.work-details{ margin-top: 30px; display: grid; gap: 14px; }
+.work-detail{ background: var(--beige); border-radius: 18px; overflow: hidden; }
+.work-detail summary{ list-style: none; cursor: pointer; padding: 20px 24px; display: flex; align-items: center; gap: 16px; font-weight: 600; transition: background .2s; }
+.work-detail summary:hover{ background: rgba(225,192,200,.30); }
+.work-detail summary::-webkit-details-marker{ display: none; }
+.wd-num{ font-family: var(--sans); font-size: 12px; color: var(--gold); letter-spacing: 1px; }
+.wd-title{ font-family: var(--serif); font-size: 20px; font-weight: 400; }
+.wd-toggle{ margin-left: auto; font-size: 22px; color: var(--ink); transition: transform .2s; }
+.work-detail[open] .wd-toggle{ transform: rotate(45deg); }
+.work-detail-body{ display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; padding: 0 24px 26px; }
+.work-media{ min-height: 250px; border-radius: 14px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--ink); font-size: 13px; line-height: 1.9; padding: 20px; border: 1.5px dashed rgba(43,27,27,.22); }
+.work-media.c1{ background: linear-gradient(135deg,#e9e2d6,#d5ddd0); }
+.work-media.c2{ background: linear-gradient(135deg,#dce5e9,#ccd9d4); }
+.work-media.c3{ background: linear-gradient(135deg,#ecdcd2,#dccbbf); }
+.work-info h4{ font-family: var(--sans); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+.work-info p{ font-size: 13.5px; color: var(--muted); margin: 0 0 16px; }
+
+/* 总结 */
+.summary-quote{ font-family: var(--serif); font-size: clamp(23px,3vw,33px); line-height: 1.5; color: var(--ink); max-width: 840px; margin: 0 auto; text-align: center; }
+.summary-quote em{ color: var(--gold); font-style: italic; }
+
+/* ===== 页脚 ===== */
+.footer{ background: var(--cream); padding: 90px 40px 54px; text-align: center; position: relative; z-index: 2; }
+.footer-big{ font-family: var(--serif); font-size: clamp(56px,11vw,150px); line-height: 1; margin: 0 0 34px; letter-spacing: -3px; }
+.footer-big .dot{ color: #e1c0c8; }
+.footer-links{ display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 28px; }
+.footer-links a{ color: var(--ink); text-decoration: none; font-size: 14px; border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: .2s; }
+.footer-links a:hover{ color: var(--gold); border-color: var(--gold); }
+.footer-meta{ font-size: 12px; color: var(--faint); letter-spacing: .5px; }
+
+/* ===== 揭示动画 ===== */
+.reveal{ opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1); }
+.reveal.in{ opacity: 1; transform: none; }
+
+/* ===== 响应式 ===== */
+@media (max-width: 900px){
+  .nav{ padding: 16px 20px; grid-template-columns: auto 1fr auto; }
+  .nav-links{ display: none; }
+  .brand{ justify-self: start; font-size: 23px; }
+  .nav-contact{ display: none; }
+  .sheet{ padding: 70px 20px 0; }
+  .about-grid{ grid-template-columns: 1fr; gap: 30px; }
+  .portrait{ width: 210px; height: 262px; }
+  .stats{ grid-template-columns: repeat(2,1fr); }
+  .skills-grid, .job-body{ grid-template-columns: 1fr; }
+  .pf-grid{ grid-template-columns: 1fr; }
+  .work-detail-body{ grid-template-columns: 1fr; }
+  .edu-year{ grid-column: 1 / -1; }
 }
-.footer p{ margin: 0 0 6px; font-size: 14px; color: var(--muted); }
-.footer a{ color: var(--primary); text-decoration: none; font-weight: 700; }
-.footer a:hover{ text-decoration: underline; }
-
-/* ============================================================
-   7. 滚动出现动画
-   ============================================================ */
-.reveal{ opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.visible{ opacity: 1; transform: none; }
-
-/* ============================================================
-   8. 移动端适配
-   ============================================================ */
-@media (max-width: 880px){
-  .links{ display: none; }
-  .lang-btn{ margin-left: auto; }
-  .hero{ padding: 120px 0 40px; }
-  .hero-inner{ grid-template-columns: 1fr; gap: 24px; }
-  .hero-card{ order: 0; }
-  .avatar{ width: 148px; height: 148px; font-size: 52px; }
-  .section{ padding: 54px 0; }
-  .card{ padding: 22px 20px; }
-  .timeline{ padding-left: 26px; }
-  .tl-item::before{ left: -24px; top: 26px; width: 10px; height: 10px; border-width: 3px; }
-  .timeline::before{ left: 7px; }
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+  body{ cursor: auto; } #cursorDot,#cursorRing,#glow{ display:none; }
+  .reveal{ opacity:1; transform:none; }
 }
 </style>
 </head>
-
 <body class="lang-zh">
 
-<!-- 顶部滚动进度条 -->
+<div id="glow"></div>
+<div id="cursorDot"></div>
+<div id="cursorRing"></div>
 <div id="progress"></div>
 
-<!-- ============================================================
-     顶部导航栏
-     ============================================================ -->
-<header class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="#top" class="logo">王柯人<span class="dot">.</span></a>
-
-    <nav class="links">
-      <a href="#about"><span class="zh">关于我</span><span class="en">About</span></a>
-      <a href="#education"><span class="zh">教育背景</span><span class="en">Education</span></a>
-      <a href="#skills"><span class="zh">专业技能</span><span class="en">Skills</span></a>
-      <a href="#experience"><span class="zh">工作经历</span><span class="en">Experience</span></a>
-      <a href="#portfolio"><span class="zh">作品集</span><span class="en">Portfolio</span></a>
-    </nav>
-
-    <button class="lang-btn" id="langBtn" type="button">EN</button>
+<!-- ===================== 导航 ===================== -->
+<header class="nav">
+  <nav class="nav-links">
+    <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
+    <a href="#experience"><span class="zh">经历</span><span class="en">Experience</span></a>
+    <a href="#portfolio"><span class="zh">作品</span><span class="en">Work</span></a>
+  </nav>
+  <a href="#top" class="brand">KEREN<span class="dot">.</span></a>
+  <div class="nav-right">
+    <a href="mailto:kr588518@gmail.com" class="nav-contact"><span class="zh">联系我</span><span class="en">Contact</span></a>
+    <button class="lang-btn" id="langBtn">EN</button>
   </div>
 </header>
 
-<!-- ============================================================
-     首屏
-     ============================================================ -->
+<!-- ===================== Hero ===================== -->
 <section class="hero" id="top">
-  <div class="container hero-inner">
-    <div class="hero-main">
-      <p class="eyebrow fade-up d1">
-        <span class="zh">你好，我是</span>
-        <span class="en">Hello, I'm</span>
-      </p>
-
-      <h1 class="fade-up d2">
-        王柯人 <span class="en-name">Wang Keren</span>
-      </h1>
-
-      <p class="role fade-up d3">
-        <span class="zh">艺术科技与商业硕士 · 视觉设计师 / 宣传专员</span>
-        <span class="en">MSc in Arts Technology &amp; Business · Visual Designer / Publicity Specialist</span>
-      </p>
-
-      <p class="hero-desc fade-up d4">
-        <span class="zh">具备设计师的敏锐审美与营销人的目标导向，擅长品牌视觉设计、新媒体运营与活动策划落地，能在快节奏环境中高效产出。</span>
-        <span class="en">Combining a designer's keen aesthetic with a marketer's goal-oriented mindset — skilled in brand visual design, social media operations and event execution, delivering efficiently in fast-paced environments.</span>
-      </p>
-
-      <div class="hero-actions fade-up d5">
-        <a class="btn btn-primary" href="#portfolio">
-          <span class="zh">查看作品集</span>
-          <span class="en">View Portfolio</span>
-        </a>
-        <a class="btn btn-ghost" href="mailto:kr588518@gmail.com">kr588518@gmail.com</a>
-      </div>
-
-      <div class="hero-meta fade-up d5">
-        <span>📱 +86 18175118769</span>
-        <span>📱 +852 62636136</span>
-        <span>🎂 <span class="zh">2002.11</span><span class="en">Nov. 2002</span></span>
-      </div>
-    </div>
-
-    <div class="hero-card fade-up d3">
-      <div class="avatar">
-        <span class="zh">王</span>
-        <span class="en">KR</span>
-      </div>
-    </div>
-  </div>
+  <div class="tag reveal"><span class="spark">✳</span> <span class="zh">个人作品集 · 视觉设计</span><span class="en">Personal Portfolio · Visual Design</span></div>
+  <h1 class="reveal">
+    <span class="en">KEREN WANG</span>
+    <span class="zh zh-name">王柯人</span>
+  </h1>
+  <p class="hero-sub reveal">Swashes as Structure, Ornament as Movement.</p>
+  <p class="hero-role reveal"><span class="zh">视觉设计师 / 宣传专员 · 艺术科技与商业硕士</span><span class="en">Visual Designer / Publicity Specialist · MSc Arts Technology &amp; Business</span></p>
+  <div class="scroll-hint"><span class="zh">向下滚动</span><span class="en">Scroll</span><span class="line"></span></div>
 </section>
 
-<!-- ============================================================
-     数据统计
-     ============================================================ -->
-<section class="stats">
-  <div class="container stats-grid">
-    <div class="stat reveal">
-      <div class="num" data-count="3">0</div>
-      <div class="label"><span class="zh">段工作经历</span><span class="en">Work Experiences</span></div>
-    </div>
-    <div class="stat reveal">
-      <div class="num" data-count="2">0</div>
-      <div class="label"><span class="zh">个学位</span><span class="en">Degrees</span></div>
-    </div>
-    <div class="stat reveal">
-      <div class="num" data-count="50" data-suffix="%">0%</div>
-      <div class="label"><span class="zh">小红书账号涨粉</span><span class="en">Follower Growth</span></div>
-    </div>
-    <div class="stat reveal">
-      <div class="num" data-count="6" data-suffix="+">0+</div>
-      <div class="label"><span class="zh">运营的新媒体平台</span><span class="en">Media Platforms</span></div>
-    </div>
+<!-- ===================== Marquee ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>VISUAL DESIGN &nbsp; 视觉设计</span><span>BRAND IDENTITY &nbsp; 品牌视觉</span><span>SOCIAL MEDIA &nbsp; 新媒体</span><span>EVENT &amp; COLLATERAL &nbsp; 活动物料</span>
+    <span>VISUAL DESIGN &nbsp; 视觉设计</span><span>BRAND IDENTITY &nbsp; 品牌视觉</span><span>SOCIAL MEDIA &nbsp; 新媒体</span><span>EVENT &amp; COLLATERAL &nbsp; 活动物料</span>
   </div>
-</section>
+</div>
 
-<!-- ============================================================
-     关于我
-     ============================================================ -->
-<section class="section" id="about">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="section-tag">About Me</p>
-      <h2 class="section-title"><span class="zh">关于我</span><span class="en">About Me</span></h2>
-    </div>
+<!-- ===================== 主内容 ===================== -->
+<main class="sheet">
+<div class="wrap">
 
+  <!-- 关于我 -->
+  <section class="section" id="about">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2 class="sec-title"><span class="zh">关于我</span><span class="en">About Me</span></h2></div>
     <div class="about-grid">
-      <div class="card about-item reveal">
-        <div class="about-icon">🎨</div>
-        <div>
-          <h4><span class="zh">审美 + 目标导向</span><span class="en">Aesthetic + Goal-oriented</span></h4>
-          <p>
-            <span class="zh">具备设计师的敏锐审美与营销人的目标导向，让视觉服务于业务目标。</span>
-            <span class="en">Possesses a designer's keen aesthetic sensibilities and a marketer's goal-oriented mindset.</span>
-          </p>
+      <div class="portrait reveal"><img src="assets/photo.png" alt="王柯人 / Keren Wang" /></div>
+      <div class="about-text reveal">
+        <p class="lead"><span class="zh">具备设计师的<em>敏锐审美</em>与营销人的<em>目标导向</em>——让视觉服务于业务，让创意落地为影响力。</span><span class="en">A designer's <em>keen aesthetic</em> meets a marketer's <em>goal orientation</em> — letting visuals serve business and turning creativity into impact.</span></p>
+        <p><span class="zh">学习能力强，对市场营销、新媒体趋势保持高度热情，乐于接受新挑战。优秀的沟通能力与团队协作精神，能在快节奏环境中高效产出。</span><span class="en">A fast learner passionate about marketing and new-media trends, always open to challenges. Strong communication and teamwork, thriving in fast-paced environments.</span></p>
+        <p><span class="zh">目前就读香港岭南大学艺术科技与商业理学硕士，本科毕业于湖南农业大学视觉传达设计。</span><span class="en">Currently pursuing an MSc in Arts Technology and Business at Lingnan University; graduated in Visual Communication Design from Hunan Agricultural University.</span></p>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><span class="num" data-count="3" data-suffix="">0</span><span class="lbl"><span class="zh">段工作经历</span><span class="en">Roles</span></span></div>
+      <div class="stat"><span class="num" data-count="50" data-suffix="%">0</span><span class="lbl"><span class="zh">涨粉提升</span><span class="en">Follower Growth</span></span></div>
+      <div class="stat"><span class="num" data-count="5" data-suffix="+">0</span><span class="lbl"><span class="zh">运营平台</span><span class="en">Platforms</span></span></div>
+      <div class="stat"><span class="num" data-count="2002" data-suffix="">0</span><span class="lbl"><span class="zh">出生年份</span><span class="en">Born In</span></span></div>
+    </div>
+  </section>
+
+  <!-- 教育 -->
+  <section class="section" id="education">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="sec-title"><span class="zh">教育背景</span><span class="en">Education</span></h2></div>
+    <div class="reveal">
+      <div class="edu-row">
+        <div><h3 class="edu-school"><span class="zh">香港岭南大学</span><span class="en">Lingnan University</span></h3><span class="edu-degree"><span class="zh">艺术科技与商业理学 · 硕士</span><span class="en">MSc Arts Technology and Business</span></span></div>
+        <span class="edu-year">2026.09 — 2027.06</span>
+      </div>
+      <div class="edu-row">
+        <div><h3 class="edu-school"><span class="zh">湖南农业大学</span><span class="en">Hunan Agricultural University</span></h3><span class="edu-degree"><span class="zh">视觉传达设计 · 学士</span><span class="en">Visual Communication Design · Bachelor</span></span></div>
+        <span class="edu-year">2020.09 — 2024.06</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section class="section" id="skills">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="sec-title"><span class="zh">专业技能</span><span class="en">Skills</span></h2></div>
+    <div class="skills-grid reveal">
+      <div class="skill-cat"><h3><span class="zh">设计软件</span><span class="en">Design Software</span></h3><div class="pills"><span class="pill">Adobe Illustrator</span><span class="pill">Photoshop</span><span class="pill">InDesign</span><span class="pill">Adobe XD</span></div></div>
+      <div class="skill-cat"><h3><span class="zh">视频剪辑</span><span class="en">Video Editing</span></h3><div class="pills"><span class="pill">Premiere Pro</span><span class="pill">After Effects</span><span class="pill"><span class="zh">动态图形</span><span class="en">Motion Graphics</span></span></div></div>
+      <div class="skill-cat"><h3><span class="zh">AI 技能</span><span class="en">AI Skills</span></h3><div class="pills"><span class="pill"><span class="zh">网站搭建</span><span class="en">Website Building</span></span><span class="pill"><span class="zh">游戏设计</span><span class="en">Game Design</span></span></div></div>
+      <div class="skill-cat"><h3><span class="zh">办公软件</span><span class="en">Office</span></h3><div class="pills"><span class="pill">Word</span><span class="pill">Excel</span><span class="pill">PowerPoint</span></div></div>
+      <div class="skill-cat"><h3><span class="zh">综合能力</span><span class="en">Soft Skills</span></h3><div class="pills"><span class="pill"><span class="zh">创意能力</span><span class="en">Creativity</span></span><span class="pill"><span class="zh">沟通协作</span><span class="en">Collaboration</span></span><span class="pill"><span class="zh">快速学习</span><span class="en">Fast Learning</span></span></div></div>
+    </div>
+  </section>
+
+  <!-- 工作经历 -->
+  <section class="section" id="experience">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2 class="sec-title"><span class="zh">工作经历</span><span class="en">Experience</span></h2></div>
+    <div class="reveal">
+      <div class="job">
+        <div class="job-head"><h3 class="job-title"><span class="zh">同程旅行（艺龙酒店科技事业群）</span><span class="en">Tongcheng Travel (Yilong Hotel Tech Group)</span></h3><span class="job-dept"><span class="zh">营销中台部 · 宣传专员</span><span class="en">Marketing Center · Publicity Specialist</span></span></div>
+        <span class="job-year">2025.02 — 2026.03</span>
+        <div class="job-body">
+          <p><span class="zh">新媒体运营：负责小红书账号，B/C 双端涨粉幅度提高 50%；协助公众号、网易号、百家号、微博等平台推广。</span><span class="en">Social media: managed Xiaohongshu accounts, boosting B/C-end follower growth by 50%; supported WeChat, NetEase, Baijiahao and Weibo promotion.</span></p>
+          <p><span class="zh">活动策划与落地：参与旗下酒店多起品牌品鉴沙龙、招商会的策划与执行。</span><span class="en">Events: planned and executed multiple hotel brand tasting salons and investment conferences.</span></p>
+          <p><span class="zh">设计支持：内外部宣传海报设计，保持每周两篇以上公众号推文输出。</span><span class="en">Design: internal &amp; external posters, maintaining two-plus WeChat posts weekly.</span></p>
+          <p><span class="zh">跨部门协作：与市场、开发团队协作，将营销策略转化为系列图文、H5 等视觉内容，确保品牌调性统一。</span><span class="en">Cross-team: translated marketing strategy into graphics and H5 visuals with market &amp; dev teams, keeping brand tone consistent.</span></p>
         </div>
       </div>
-
-      <div class="card about-item reveal">
-        <div class="about-icon">🚀</div>
-        <div>
-          <h4><span class="zh">学习能力强</span><span class="en">Fast Learner</span></h4>
-          <p>
-            <span class="zh">对市场营销、新媒体趋势保持高度热情，乐于接受挑战。</span>
-            <span class="en">Strong enthusiasm for marketing and new media trends; open to new challenges.</span>
-          </p>
+      <div class="job">
+        <div class="job-head"><h3 class="job-title"><span class="zh">柒月柒体育有限公司</span><span class="en">Qiyueqi Sports Co., Ltd.</span></h3><span class="job-dept"><span class="zh">宣传专员</span><span class="en">Publicity Specialist</span></span></div>
+        <span class="job-year">2024.08 — 2025.02</span>
+        <div class="job-body">
+          <p><span class="zh">设计支持：主品牌 LOGO 设计，负责创新创业大赛、松禾杯等大型赛事的品牌形象塑造与宣传推广。</span><span class="en">Design: main brand logo; brand image and promotion for major events such as the Innovation Competition and Songhe Cup.</span></p>
+          <p><span class="zh">设计主视觉排版及现场物料，有效提升活动专业度与公众认知度。</span><span class="en">Designed key visuals and on-site materials, enhancing event professionalism and public recognition.</span></p>
+          <p><span class="zh">公司"韵动"系列运动健身包线上商城售卖详情图设计。</span><span class="en">Produced e-commerce detail graphics for the "Yundong" fitness bag series.</span></p>
         </div>
       </div>
-
-      <div class="card about-item reveal">
-        <div class="about-icon">🤝</div>
-        <div>
-          <h4><span class="zh">沟通与协作</span><span class="en">Communication &amp; Teamwork</span></h4>
-          <p>
-            <span class="zh">优秀的沟通能力和团队协作精神，能在快节奏环境中高效工作。</span>
-            <span class="en">Excellent communication skills and team spirit; works efficiently in a fast-paced environment.</span>
-          </p>
+      <div class="job">
+        <div class="job-head"><h3 class="job-title"><span class="zh">唐人神集团总部</span><span class="en">Tangrenshen Group HQ</span></h3><span class="job-dept"><span class="zh">宣传部 · 宣传专员</span><span class="en">PR Dept · Publicity Specialist</span></span></div>
+        <span class="job-year">2023.11 — 2024.02</span>
+        <div class="job-body">
+          <p><span class="zh">活动方案设计：短视频大赛移动端海报、年度笔记本、业绩之星与用电统计图表、社媒海报、网络春晚 PPT 等设计。</span><span class="en">Event design: mobile posters, annual notebook, performance &amp; electricity charts, social posters, online Gala PPT and more.</span></p>
+          <p><span class="zh">活动策划：协助网络春晚策划与方案撰写，跟进小红书推广方案，近 20 年集团报资源筛查汇总。</span><span class="en">Planning: supported the online Gala, Xiaohongshu promotion, and archived nearly 20 years of group news resources.</span></p>
+          <p><span class="zh">社媒推广：协助公众号、小红书、抖音、微博等平台推广，增加公众平台曝光量。</span><span class="en">Promotion: supported WeChat, Xiaohongshu, Douyin and Weibo, increasing platform exposure.</span></p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============================================================
-     教育背景
-     ============================================================ -->
-<section class="section" id="education">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="section-tag">Education</p>
-      <h2 class="section-title"><span class="zh">教育背景</span><span class="en">Education</span></h2>
-    </div>
-
-    <div class="edu-grid">
-      <div class="card reveal">
-        <h3 class="edu-school">
-          <span class="zh">香港岭南大学</span>
-          <span class="en">Lingnan University</span>
-        </h3>
-        <p class="edu-major">
-          <span class="zh">艺术科技与商业理学 · 硕士</span>
-          <span class="en">Master of Science in Arts Technology and Business</span>
-        </p>
-        <span class="edu-date">2026.09 – 2027.06</span>
-      </div>
-
-      <div class="card reveal">
-        <h3 class="edu-school">
-          <span class="zh">湖南农业大学</span>
-          <span class="en">Hunan Agricultural University</span>
-        </h3>
-        <p class="edu-major">
-          <span class="zh">视觉传达设计 · 本科</span>
-          <span class="en">Bachelor's Degree in Visual Communication Design</span>
-        </p>
-        <span class="edu-date">2020.09 – 2024.06</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     专业技能
-     ============================================================ -->
-<section class="section" id="skills">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="section-tag">Skills</p>
-      <h2 class="section-title"><span class="zh">专业技能</span><span class="en">Professional Skills</span></h2>
-    </div>
-
-    <div class="skill-grid">
-      <div class="card reveal">
-        <h3 class="skill-cat"><span>◆</span><span class="zh">设计软件</span><span class="en">Design Software</span></h3>
-        <div class="tags">
-          <span class="tag">Illustrator (AI)</span>
-          <span class="tag">Photoshop (PS)</span>
-          <span class="tag">InDesign (ID)</span>
-          <span class="tag">Adobe XD</span>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <h3 class="skill-cat"><span>◆</span><span class="zh">视频剪辑</span><span class="en">Video Editing</span></h3>
-        <div class="tags">
-          <span class="tag">Premiere Pro (PR)</span>
-          <span class="tag">After Effects (AE)</span>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <h3 class="skill-cat"><span>◆</span><span class="zh">办公软件</span><span class="en">Office Software</span></h3>
-        <div class="tags">
-          <span class="tag">Word</span>
-          <span class="tag">Excel</span>
-          <span class="tag">PowerPoint</span>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <h3 class="skill-cat"><span>◆</span><span class="zh">综合能力</span><span class="en">Soft Skills</span></h3>
-        <div class="tags">
-          <span class="tag"><span class="zh">创意能力</span><span class="en">Creativity</span></span>
-          <span class="tag"><span class="zh">活跃思维</span><span class="en">Agile Thinking</span></span>
-          <span class="tag"><span class="zh">沟通能力</span><span class="en">Communication</span></span>
-          <span class="tag"><span class="zh">团队协作</span><span class="en">Teamwork</span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     工作经历
-     ============================================================ -->
-<section class="section" id="experience">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="section-tag">Experience</p>
-      <h2 class="section-title"><span class="zh">工作经历</span><span class="en">Work Experience</span></h2>
-    </div>
-
-    <div class="timeline">
-
-      <!-- ---------- 工作 1 ---------- -->
-      <div class="tl-item reveal">
-        <div class="card">
-          <div class="job-head">
-            <h3 class="job-title">
-              <span class="zh">同程旅行（艺龙酒店科技事业群）</span>
-              <span class="en">Tongcheng Travel (Yilong Hotel Technology Business Group)</span>
-            </h3>
-            <span class="job-date">2025.02 – 2026.03</span>
-          </div>
-          <p class="job-sub">
-            <span class="zh">营销中台部 · 宣传专员</span>
-            <span class="en">Marketing Center Department · Publicity Specialist</span>
-          </p>
-          <ul class="job-list">
-            <li>
-              <span class="zh"><strong>新媒体运营：</strong>小红书账号运营，B/C 两端双账号运营涨粉幅度提高 50%。协助参与公司微信公众号、网易号、百家号、微博等公众平台的推广、宣传工作，增加公众平台曝光量。</span>
-              <span class="en"><strong>Social Media Operations: </strong>Managed Xiaohongshu accounts; achieved a 50% increase in follower growth for both B-end and C-end accounts. Assisted in the promotion and publicity efforts for the company's WeChat Official Account, NetEase, Baijiahao, Weibo and other public platforms, increasing platform exposure.</span>
-            </li>
-            <li>
-              <span class="zh"><strong>活动策划与落地执行：</strong>参与公司旗下酒店多起品牌品鉴沙龙、品牌招商会策划与执行。</span>
-              <span class="en"><strong>Event Planning and Execution: </strong>Participated in the planning and execution of multiple brand tasting salons and brand investment promotion conferences for the company's hotel properties.</span>
-            </li>
-            <li>
-              <span class="zh"><strong>设计支持：</strong>公司内部与外部宣传海报设计，保持每周输出两篇以上的公众号推文内容。</span>
-              <span class="en"><strong>Design Support: </strong>Designed internal and external promotional posters; maintained a weekly output of more than two official account article posts.</span>
-            </li>
-            <li>
-              <span class="zh"><strong>跨部门协作与内容策略：</strong>与市场、开发团队紧密协作，将营销策略转化为具吸引力的视觉内容（系列图文、H5），确保品牌调性统一。</span>
-              <span class="en"><strong>Cross-departmental Collaboration and Content Strategy: </strong>Worked closely with marketing and development teams to translate marketing strategies into compelling visual content (serial graphics, H5), ensuring brand tone consistency.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- ---------- 工作 2 ---------- -->
-      <div class="tl-item reveal">
-        <div class="card">
-          <div class="job-head">
-            <h3 class="job-title">
-              <span class="zh">柒月柒体育有限公司</span>
-              <span class="en">Qiyueqi Sports Co., Ltd.</span>
-            </h3>
-            <span class="job-date">2024.08 – 2025.02</span>
-          </div>
-          <p class="job-sub">
-            <span class="zh">宣传专员</span>
-            <span class="en">Publicity Specialist</span>
-          </p>
-          <ul class="job-list">
-            <li>
-              <span class="zh"><strong>设计支持：</strong>“柒月柒”公司主品牌 LOGO 设计。负责“创新创业大赛”、“松禾杯”等大型赛事活动的品牌形象塑造与宣传推广。设计主视觉排版及现场物料，有效提升活动的专业度与公众认知度。公司产品“韵动”系列运动健身包的线上商城售卖详情图设计。</span>
-              <span class="en"><strong>Design Support: </strong>Designed the main brand logo for "Qiyueqi." Responsible for brand image development and promotional campaigns for large-scale events such as the "Innovation and Entrepreneurship Competition" and "Songhe Cup." Designed key visual layouts and on-site materials, effectively enhancing the events' professionalism and public recognition. Created product detail page graphics for the online store sales of the company's "Yundong" series sports bags.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- ---------- 工作 3 ---------- -->
-      <div class="tl-item reveal">
-        <div class="card">
-          <div class="job-head">
-            <h3 class="job-title">
-              <span class="zh">唐人神集团总部</span>
-              <span class="en">Tangrensen Group Headquarters</span>
-            </h3>
-            <span class="job-date">2023.11 – 2024.02</span>
-          </div>
-          <p class="job-sub">
-            <span class="zh">宣传部 · 宣传专员</span>
-            <span class="en">Publicity Department · Publicity Specialist</span>
-          </p>
-          <ul class="job-list">
-            <li>
-              <span class="zh"><strong>活动方案设计：</strong>负责公司短视频大赛移动端宣传海报的视觉设计工作；公司年度笔记本设计方案；每周集团业绩之星可视化图表设计；每周各部门用电统计图表设计；社媒宣传海报设计；公司网络春晚活动设计 PPT；公司展厅更换迭代展品方案设计。</span>
-              <span class="en"><strong>Event Design: </strong>Responsible for visual design of mobile promotional posters for the company's short video competition; annual notebook design proposal; weekly visual charts for the group's top performers; weekly electricity usage statistics charts for each department; social media promotional posters; PPT design for the company's online Spring Festival Gala; and proposal designs for rotating exhibit updates in the company showroom.</span>
-            </li>
-            <li>
-              <span class="zh"><strong>活动策划：</strong>协助设计集团网络春晚活动策划工作，同时编写活动策划方案；跟进集团与黑色经典官方小红书推广方案；近 20 年集团报资源筛查与汇总。</span>
-              <span class="en"><strong>Event Planning: </strong>Assisted in planning the group's online Spring Festival Gala, including drafting the event proposal; followed up on the group's Xiaohongshu promotion plan with Black Classic; conducted screening and summarization of the group's newspaper archives spanning nearly 20 years.</span>
-            </li>
-            <li>
-              <span class="zh"><strong>社媒推广：</strong>协助参与公司微信公众号、小红书、抖音、微博等公众平台的推广、宣传工作，增加公众平台曝光量。</span>
-              <span class="en"><strong>Social Media Promotion: </strong>Assisted in the promotion and publicity efforts for the company's WeChat Official Account, Xiaohongshu, Douyin, Weibo and other public platforms, increasing platform exposure.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     作品集  ★★★ 请把下面的链接换成你自己的作品集链接 ★★★
-     ============================================================ -->
-<section class="section" id="portfolio">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="section-tag">Portfolio</p>
-      <h2 class="section-title"><span class="zh">作品集</span><span class="en">Portfolio</span></h2>
-      <p class="section-sub">
-        <span class="zh">点击卡片查看我的设计作品与项目案例。</span>
-        <span class="en">Click a card to view my design works and project cases.</span>
-      </p>
-    </div>
-
+  <!-- 作品集 -->
+  <section class="section" id="portfolio">
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2 class="sec-title"><span class="zh">作品集</span><span class="en">Selected Work</span></h2></div>
     <div class="pf-grid">
-
-      <!-- 作品 1 -->
-      <a class="pf-card reveal" href="https://你的作品集链接1" target="_blank" rel="noopener">
-        <div class="pf-cover c1">
-          <span class="zh">品牌视觉设计</span>
-          <span class="en">Brand Visual</span>
-        </div>
+      <a class="pf-card reveal" href="#work-1" data-target="work-1">
+        <div class="pf-cover c1"><span><span class="zh">品牌视觉</span><span class="en">Brand Visual</span></span></div>
         <div class="pf-body">
-          <h3 class="pf-name">
-            <span class="zh">品牌 LOGO 与主视觉</span>
-            <span class="en">Brand Logo &amp; Key Visual</span>
-          </h3>
-          <p class="pf-desc">
-            <span class="zh">柒月柒主品牌 LOGO、创新创业大赛 / 松禾杯主视觉及现场物料设计。</span>
-            <span class="en">Qiyueqi main brand logo; key visuals and on-site materials for the Innovation &amp; Entrepreneurship Competition and Songhe Cup.</span>
-          </p>
-          <span class="pf-link">
-            <span class="zh">查看作品 →</span>
-            <span class="en">View Works →</span>
-          </span>
+          <h3 class="pf-name"><span class="zh">品牌 LOGO 与主视觉</span><span class="en">Logo &amp; Key Visual</span></h3>
+          <p class="pf-desc"><span class="zh">柒月柒主品牌 LOGO、创新创业大赛 / 松禾杯主视觉及现场物料设计。</span><span class="en">Qiyueqi brand logo; key visuals and on-site materials for major competitions.</span></p>
+          <span class="pf-link"><span class="zh">展开说明 →</span><span class="en">View Brief →</span></span>
         </div>
       </a>
-
-      <!-- 作品 2 -->
-      <a class="pf-card reveal" href="https://你的作品集链接2" target="_blank" rel="noopener">
-        <div class="pf-cover c2">
-          <span class="zh">新媒体内容</span>
-          <span class="en">Social Media</span>
-        </div>
+      <a class="pf-card reveal" href="#work-2" data-target="work-2">
+        <div class="pf-cover c2"><span><span class="zh">新媒体内容</span><span class="en">Social Media</span></span></div>
         <div class="pf-body">
-          <h3 class="pf-name">
-            <span class="zh">小红书 / 公众号图文</span>
-            <span class="en">Xiaohongshu &amp; WeChat Content</span>
-          </h3>
-          <p class="pf-desc">
-            <span class="zh">B/C 双端账号运营内容、公众号推文排版与社媒海报设计。</span>
-            <span class="en">B-end and C-end account content, WeChat article layouts and social media poster design.</span>
-          </p>
-          <span class="pf-link">
-            <span class="zh">查看作品 →</span>
-            <span class="en">View Works →</span>
-          </span>
+          <h3 class="pf-name"><span class="zh">小红书 / 公众号图文</span><span class="en">Social Content</span></h3>
+          <p class="pf-desc"><span class="zh">B/C 双端账号运营内容、公众号推文排版与社媒海报设计。</span><span class="en">B/C-end account content, WeChat layouts and social posters.</span></p>
+          <span class="pf-link"><span class="zh">展开说明 →</span><span class="en">View Brief →</span></span>
         </div>
       </a>
-
-      <!-- 作品 3 -->
-      <a class="pf-card reveal" href="https://你的作品集链接3" target="_blank" rel="noopener">
-        <div class="pf-cover c3">
-          <span class="zh">活动与物料</span>
-          <span class="en">Events &amp; Materials</span>
-        </div>
+      <a class="pf-card reveal" href="#work-3" data-target="work-3">
+        <div class="pf-cover c3"><span><span class="zh">活动与物料</span><span class="en">Events</span></span></div>
         <div class="pf-body">
-          <h3 class="pf-name">
-            <span class="zh">活动策划与宣传物料</span>
-            <span class="en">Event Planning &amp; Collateral</span>
-          </h3>
-          <p class="pf-desc">
-            <span class="zh">品牌品鉴沙龙、招商会、网络春晚等活动的策划与视觉物料输出。</span>
-            <span class="en">Planning and visual collateral for brand salons, investment conferences and the online Spring Festival Gala.</span>
-          </p>
-          <span class="pf-link">
-            <span class="zh">查看作品 →</span>
-            <span class="en">View Works →</span>
-          </span>
+          <h3 class="pf-name"><span class="zh">活动策划与宣传物料</span><span class="en">Event Collateral</span></h3>
+          <p class="pf-desc"><span class="zh">品牌品鉴沙龙、招商会、网络春晚等活动的策划与视觉物料输出。</span><span class="en">Planning and visuals for salons, conferences and the online Gala.</span></p>
+          <span class="pf-link"><span class="zh">展开说明 →</span><span class="en">View Brief →</span></span>
         </div>
       </a>
-
     </div>
-  </div>
-</section>
 
-<!-- ============================================================
-     页脚
-     ============================================================ -->
+    <div class="work-details">
+      <details class="work-detail" id="work-1">
+        <summary><span class="wd-num">01</span><span class="wd-title"><span class="zh">品牌视觉设计 · 项目说明</span><span class="en">Brand Visual · Project Brief</span></span><span class="wd-toggle">+</span></summary>
+        <div class="work-detail-body">
+          <div class="work-media c1"><span><span class="zh">【作品图片占位】<br>请替换为你的主视觉 / LOGO / 现场物料图</span><span class="en">[Image placeholder]<br>Replace with your key visual / logo / on-site photos</span></span></div>
+          <div class="work-info">
+            <h4><span class="zh">项目背景</span><span class="en">Background</span></h4>
+            <p><span class="zh">为柒月柒体育及松禾杯、创新创业大赛等赛事提供品牌视觉支持。</span><span class="en">Brand visuals for Qiyueqi Sports, Songhe Cup and the Innovation Competition.</span></p>
+            <h4><span class="zh">我的职责</span><span class="en">My Role</span></h4>
+            <p><span class="zh">主品牌 LOGO 与主视觉设计、赛事现场物料排版、运动健身包详情图设计。</span><span class="en">Main logo and key visuals, event materials and e-commerce detail graphics.</span></p>
+            <h4><span class="zh">关键成果</span><span class="en">Outcomes</span></h4>
+            <p><span class="zh">形成可复用视觉规范，提升活动专业度与品牌认知度。</span><span class="en">A reusable visual system raising event professionalism and brand recognition.</span></p>
+          </div>
+        </div>
+      </details>
+      <details class="work-detail" id="work-2">
+        <summary><span class="wd-num">02</span><span class="wd-title"><span class="zh">新媒体内容设计 · 项目说明</span><span class="en">Social Content · Project Brief</span></span><span class="wd-toggle">+</span></summary>
+        <div class="work-detail-body">
+          <div class="work-media c2"><span><span class="zh">【作品图片占位】<br>请替换为公众号推文 / 社媒海报截图</span><span class="en">[Image placeholder]<br>Replace with your WeChat articles / social posters</span></span></div>
+          <div class="work-info">
+            <h4><span class="zh">项目背景</span><span class="en">Background</span></h4>
+            <p><span class="zh">面向公众号、小红书、抖音、微博等多平台矩阵持续输出图文内容。</span><span class="en">Ongoing graphics for a multi-platform matrix of WeChat, Xiaohongshu, Douyin and Weibo.</span></p>
+            <h4><span class="zh">我的职责</span><span class="en">My Role</span></h4>
+            <p><span class="zh">B/C 双端内容运营、推文排版与社媒海报，保持每周两篇以上输出。</span><span class="en">B/C-end content, article layout and social posters, two-plus posts weekly.</span></p>
+            <h4><span class="zh">关键成果</span><span class="en">Outcomes</span></h4>
+            <p><span class="zh">双端账号涨粉提升 50%，显著增加平台曝光量。</span><span class="en">Dual-account growth of 50%, significantly increasing platform exposure.</span></p>
+          </div>
+        </div>
+      </details>
+      <details class="work-detail" id="work-3">
+        <summary><span class="wd-num">03</span><span class="wd-title"><span class="zh">活动与物料 · 项目说明</span><span class="en">Events &amp; Materials · Project Brief</span></span><span class="wd-toggle">+</span></summary>
+        <div class="work-detail-body">
+          <div class="work-media c3"><span><span class="zh">【作品图片占位】<br>请替换为活动物料 / 现场实拍图</span><span class="en">[Image placeholder]<br>Replace with your event collateral / on-site photos</span></span></div>
+          <div class="work-info">
+            <h4><span class="zh">项目背景</span><span class="en">Background</span></h4>
+            <p><span class="zh">配合品鉴沙龙、招商会、网络春晚、短视频大赛等活动提供视觉支持。</span><span class="en">Visuals for salons, investment conferences, the online Gala and a short-video contest.</span></p>
+            <h4><span class="zh">我的职责</span><span class="en">My Role</span></h4>
+            <p><span class="zh">参与策划与方案撰写，输出海报、年度笔记本及可视化图表等物料。</span><span class="en">Co-wrote proposals and produced posters, notebooks and data-visualisation charts.</span></p>
+            <h4><span class="zh">关键成果</span><span class="en">Outcomes</span></h4>
+            <p><span class="zh">保障多场活动落地，形成统一视觉物料体系，提升品牌活动质感。</span><span class="en">Enabled successful events and a consistent collateral system elevating brand quality.</span></p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 总结 -->
+  <section class="section" id="summary">
+    <div class="sec-head reveal"><span class="sec-num">06</span><h2 class="sec-title"><span class="zh">创作总结</span><span class="en">In Summary</span></h2></div>
+    <p class="summary-quote reveal">
+      <span class="zh">我相信设计不只是"好看"，而是<em>策略、审美与叙事</em>的结合。从品牌视觉到新媒体内容，我用系统化的视觉语言把复杂信息转化为清晰、有温度的体验——让每一次创作都既服务目标，也表达态度。</span>
+      <span class="en">I believe design is more than "looking good" — it is the union of <em>strategy, aesthetics and narrative</em>. From brand visuals to social content, I turn complexity into clear, warm experiences through a systematic visual language — work that serves goals while expressing attitude.</span>
+    </p>
+  </section>
+
+</div>
+</main>
+
+<!-- ===================== 页脚 ===================== -->
 <footer class="footer">
-  <div class="container">
-    <p>
-      <span class="zh">王柯人 · 视觉设计师 / 宣传专员</span>
-      <span class="en">Wang Keren · Visual Designer / Publicity Specialist</span>
-    </p>
-    <p>
-      <a href="mailto:kr588518@gmail.com">kr588518@gmail.com</a>
-      &nbsp;·&nbsp; +86 18175118769 &nbsp;·&nbsp; +852 62636136
-    </p>
-    <p style="margin-top:14px;font-size:13px;">
-      © <span id="year">2025</span> Wang Keren
-    </p>
+  <h2 class="footer-big">KEREN<span class="dot">.</span></h2>
+  <div class="footer-links">
+    <a href="mailto:kr588518@gmail.com">kr588518@gmail.com</a>
+    <a href="tel:+8618175118769">+86 181 7511 8769</a>
+    <a href="tel:+85262636136">+852 6263 6136</a>
   </div>
+  <p class="footer-meta">© <span id="year">2025</span> KEREN WANG · <span class="zh">王柯人</span><span class="en">All rights reserved</span></p>
 </footer>
 
-<!-- ============================================================
-     所有交互逻辑（不用修改）
-     ============================================================ -->
 <script>
-(function () {
+(function(){
   "use strict";
-
-  /* ---------- 1. 中英文切换 ---------- */
   var body = document.body;
   var langBtn = document.getElementById("langBtn");
 
-  function getSaved() {
-    try { return localStorage.getItem("resume-lang"); } catch (e) { return null; }
+  /* ---------- 语言切换 ---------- */
+  function getSaved(){ try{ return localStorage.getItem("resume-lang"); }catch(e){ return null; } }
+  function setLang(lang){
+    body.classList.toggle("lang-zh", lang === "zh");
+    body.classList.toggle("lang-en", lang === "en");
+    langBtn.textContent = lang === "zh" ? "EN" : "中";
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    try{ localStorage.setItem("resume-lang", lang); }catch(e){}
   }
-  function saveLang(v) {
-    try { localStorage.setItem("resume-lang", v); } catch (e) {}
+  setLang(getSaved() === "en" ? "en" : "zh");
+  langBtn.addEventListener("click", function(){ setLang(body.classList.contains("lang-zh") ? "en" : "zh"); });
+
+  /* ---------- 自定义光标 + 光晕 ---------- */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+    var dot = document.getElementById("cursorDot");
+    var ring = document.getElementById("cursorRing");
+    var glow = document.getElementById("glow");
+    var mx = -100, my = -100, rx = -100, ry = -100, gx = -100, gy = -100;
+    document.addEventListener("mousemove", function(e){
+      mx = e.clientX; my = e.clientY;
+      body.classList.add("glow-on");
+      dot.style.transform = "translate(" + mx + "px," + my + "px) translate(-50%,-50%)";
+    });
+    (function loop(){
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      gx += (mx - gx) * 0.08; gy += (my - gy) * 0.08;
+      ring.style.transform = "translate(" + rx + "px," + ry + "px) translate(-50%,-50%)";
+      glow.style.transform = "translate(" + gx + "px," + gy + "px) translate(-50%,-50%)";
+      requestAnimationFrame(loop);
+    })();
+    var hoverables = document.querySelectorAll("a, button, .pill, summary, .pf-card");
+    hoverables.forEach(function(el){
+      el.addEventListener("mouseenter", function(){ body.classList.add("cursor-hover"); });
+      el.addEventListener("mouseleave", function(){ body.classList.remove("cursor-hover"); });
+    });
   }
 
-  function setLang(lang) {
-    if (lang === "en") {
-      body.classList.remove("lang-zh");
-      body.classList.add("lang-en");
-      langBtn.textContent = "中文";
-      document.documentElement.lang = "en";
-    } else {
-      body.classList.remove("lang-en");
-      body.classList.add("lang-zh");
-      langBtn.textContent = "EN";
-      document.documentElement.lang = "zh-CN";
-    }
-    saveLang(lang);
-  }
-
-  // 读取上次选择
-  if (getSaved() === "en") { setLang("en"); }
-
-  langBtn.addEventListener("click", function () {
-    setLang(body.classList.contains("lang-en") ? "zh" : "en");
-  });
-
-  /* ---------- 2. 顶部进度条 + 导航阴影 ---------- */
-  var nav = document.getElementById("nav");
+  /* ---------- 滚动进度条 ---------- */
   var progress = document.getElementById("progress");
-
-  function onScroll() {
-    var st = window.pageYOffset || document.documentElement.scrollTop || 0;
-    nav.classList.toggle("scrolled", st > 10);
-
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? (st / max) * 100 : 0) + "%";
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- 3. 滚动出现动画 ---------- */
+  /* ---------- 揭示动画 ---------- */
   var reveals = document.querySelectorAll(".reveal");
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-
-    reveals.forEach(function (el) { io.observe(el); });
+  if ("IntersectionObserver" in window){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); ro.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(function(el){ ro.observe(el); });
   } else {
-    reveals.forEach(function (el) { el.classList.add("visible"); });
+    reveals.forEach(function(el){ el.classList.add("in"); });
   }
 
-  /* ---------- 4. 数字滚动动画 ---------- */
-  function animateCount(el) {
+  /* ---------- 数字滚动 ---------- */
+  function animateCount(el){
     var target = parseFloat(el.getAttribute("data-count")) || 0;
     var suffix = el.getAttribute("data-suffix") || "";
-    var duration = 1200;
-    var startTime = null;
-
-    function step(ts) {
-      if (!startTime) { startTime = ts; }
-      var p = Math.min((ts - startTime) / duration, 1);
-      var eased = 1 - Math.pow(1 - p, 3); // 缓出效果
-      el.textContent = Math.floor(target * eased) + suffix;
-      if (p < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = target + suffix;
-      }
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / 1200, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(target * e) + suffix;
+      if(p < 1){ requestAnimationFrame(step); } else { el.textContent = target + suffix; }
     }
     requestAnimationFrame(step);
   }
-
   var counters = document.querySelectorAll("[data-count]");
-
-  if ("IntersectionObserver" in window) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          cio.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-
-    counters.forEach(function (el) { cio.observe(el); });
+  if ("IntersectionObserver" in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function(el){ cio.observe(el); });
   } else {
-    counters.forEach(function (el) {
-      el.textContent = el.getAttribute("data-count") + (el.getAttribute("data-suffix") || "");
-    });
+    counters.forEach(function(el){ el.textContent = el.getAttribute("data-count") + (el.getAttribute("data-suffix")||""); });
   }
 
-  /* ---------- 5. 页脚年份自动更新 ---------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
+  /* ---------- 作品卡片展开说明 ---------- */
+  document.querySelectorAll(".pf-card").forEach(function(card){
+    card.addEventListener("click", function(e){
+      e.preventDefault();
+      var detail = document.getElementById(this.getAttribute("data-target"));
+      if(!detail) return;
+      detail.open = true;
+      detail.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
 
+  /* ---------- 页脚年份 ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
 })();
 </script>
-
 </body>
 </html>
